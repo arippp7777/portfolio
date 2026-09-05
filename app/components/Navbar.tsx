@@ -167,7 +167,7 @@ export default function Navbar() {
                   ))}
 
                   <a
-                    href="/CV ATS MODE SERIUS.pdf"
+                    href="/CV Muhammad Arif Ilham.pdf"
                     onClick={() => setOpen(false)}
                     className="mt-3 inline-flex items-center justify-center gap-2 rounded-2xl bg-cyan-400 px-5 py-4 text-center font-black text-slate-950 shadow-lg shadow-cyan-400/30"
                   >
