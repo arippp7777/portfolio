@@ -27,7 +27,7 @@ export default function Experience() {
     },
     {
       year: "September 2025 — Januari 2026",
-      role: "Corporate Secretariat Intern",
+      role: "Corporate Secretary Intern",
       place: "Bank Riau Kepri Syariah — Pekanbaru Main Branch",
       type: "Internship",
       desc: "Membantu Divisi Sekretariat Perusahaan dalam pengelolaan akun pengguna, dokumen resmi perusahaan, surat menyurat, serta pengelolaan dan pemeliharaan aplikasi internal perusahaan.",
@@ -59,7 +59,7 @@ export default function Experience() {
           </div>
 
           <p className="max-w-md text-sm leading-7 text-[#575651]">
-            Pengalaman kerja, magang di instansi pemerintahan dan perbankan,
+            Pengalaman kerja, magang di instansi pemerintahan, Badan Usaha Milik Negara (BUMN) dan perbankan,
             serta pendidikan formal di bidang Teknik Informatika.
           </p>
         </div>
