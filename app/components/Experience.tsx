@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 export default function Experience() {
@@ -9,6 +10,7 @@ export default function Experience() {
       role: "Maganghub Kemnaker — Bidang Pengadaan dan Teknologi Informasi",
       place: "PTPN IV Regional III",
       type: "Internship",
+      logo: "/logo/logo ptpn (1).png",
       desc: "Menjalankan program Maganghub Kemnaker pada Bidang Pengadaan dan Teknologi Informasi di PTPN IV Regional III, mendukung proses digitalisasi, pengembangan sistem aplikasi operasional, dan kebutuhan teknologi informasi perusahaan.",
     },
     {
@@ -16,13 +18,15 @@ export default function Experience() {
       role: "Application and Information Technology Intern",
       place: "Dinas Komunikasi Informatika dan Statistik Provinsi Riau",
       type: "Internship",
+      logo: "/logo/logo diskominfotik.png",
       desc: "Mendukung kegiatan pengembangan dan pengelolaan sistem informasi, dokumentasi digital, serta kebutuhan teknologi informasi di lingkungan instansi pemerintahan.",
     },
     {
       year: "Januari 2025 — Sekarang",
-      role: "Tenaga Ahli IT",
+      role: "Tenaga Pengelola dan Penyusun Website",
       place: "Masjid Raya An-Nur Provinsi Riau",
       type: "Professional",
+      logo: "/logo/logo bpmr annur.png",
       desc: "Mengembangkan dan memelihara aplikasi web full stack menggunakan Laravel dan React JS untuk layanan publik dan manajemen konten masjid.",
     },
     {
@@ -30,6 +34,7 @@ export default function Experience() {
       role: "Corporate Secretary Intern",
       place: "Bank Riau Kepri Syariah — Pekanbaru Main Branch",
       type: "Internship",
+      logo: "/logo/logo brk (1).png",
       desc: "Membantu Divisi Sekretariat Perusahaan dalam pengelolaan akun pengguna, dokumen resmi perusahaan, surat menyurat, serta pengelolaan dan pemeliharaan aplikasi internal perusahaan.",
     },
     {
@@ -37,6 +42,7 @@ export default function Experience() {
       role: "D4 Teknik Informatika (IPK 3,34)",
       place: "Politeknik Caltex Riau",
       type: "Education",
+      logo: "/logo/logo pcr.png",
       desc: "Lulusan Sarjana Terapan (D4) Teknik Informatika dengan IPK 3,34, berfokus pada rekayasa perangkat lunak, pengembangan aplikasi web full stack, GIS, dan kecerdasan buatan.",
     },
   ];
@@ -81,11 +87,23 @@ export default function Experience() {
                 </span>
               </div>
 
-              <div>
-                <h3 className="text-lg font-semibold tracking-tight text-[#141413]">
-                  {item.role}
-                </h3>
-                <p className="mt-1 text-sm text-[#575651]">{item.place}</p>
+              <div className="flex items-start gap-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E6E4DC] bg-[#FFFFFF] p-1.5">
+                  <Image
+                    src={item.logo}
+                    alt={item.place}
+                    width={48}
+                    height={48}
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+
+                <div>
+                  <h3 className="text-lg font-semibold tracking-tight text-[#141413]">
+                    {item.role}
+                  </h3>
+                  <p className="mt-1 text-sm text-[#575651]">{item.place}</p>
+                </div>
               </div>
 
               <p className="text-sm leading-7 text-[#6E6C65]">{item.desc}</p>
