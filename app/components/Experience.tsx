@@ -1,120 +1,97 @@
 "use client";
 
 import { motion } from "framer-motion";
-import {
-  GraduationCap,
-  Building2,
-  Landmark,
-  BriefcaseBusiness,
-} from "lucide-react";
 
 export default function Experience() {
   const experiences = [
     {
-      year: "Maret 2026 - Juli 2026",
-      title: "Application and Information Technology Intern",
+      year: "November 2026 — Sekarang",
+      role: "Maganghub Kemnaker — Bidang Pengadaan dan Teknologi Informasi",
+      place: "PTPN IV Regional III",
+      type: "Internship",
+      desc: "Menjalankan program Maganghub Kemnaker pada Bidang Pengadaan dan Teknologi Informasi di PTPN IV Regional III, mendukung proses digitalisasi, pengembangan sistem aplikasi operasional, dan kebutuhan teknologi informasi perusahaan.",
+    },
+    {
+      year: "Maret 2026 — Juli 2026",
+      role: "Application and Information Technology Intern",
       place: "Dinas Komunikasi Informatika dan Statistik Provinsi Riau",
+      type: "Internship",
       desc: "Mendukung kegiatan pengembangan dan pengelolaan sistem informasi, dokumentasi digital, serta kebutuhan teknologi informasi di lingkungan instansi pemerintahan.",
-      icon: <BriefcaseBusiness size={22} />,
     },
     {
-      year: "Januari 2025 - Sekarang",
-      title: "Tenaga Ahli IT",
+      year: "Januari 2025 — Sekarang",
+      role: "Tenaga Ahli IT",
       place: "Masjid Raya An-Nur Provinsi Riau",
-      desc: "Mengembangkan dan memelihara aplikasi web full stack menggunakan Laravel dan React JS.",
-      icon: <Building2 size={22} />,
+      type: "Professional",
+      desc: "Mengembangkan dan memelihara aplikasi web full stack menggunakan Laravel dan React JS untuk layanan publik dan manajemen konten masjid.",
     },
-   {
-    year: "September 2025 - January 2026",
-    title: "Corporate Secretariat Intern",
-    place: "Bank Riau Kepri Syariah – Pekanbaru Main Branch",
-    desc: "Membantu Divisi Sekretariat Perusahaan dalam pengelolaan akun pengguna, dokumen resmi perusahaan, surat menyurat, serta pengelolaan dan pemeliharaan aplikasi internal perusahaan.",
-    icon: <Landmark size={22} />,
-  },
     {
-      year: "2022 - Sekarang",
-      title: "D4 Teknik Informatika",
+      year: "September 2025 — Januari 2026",
+      role: "Corporate Secretariat Intern",
+      place: "Bank Riau Kepri Syariah — Pekanbaru Main Branch",
+      type: "Internship",
+      desc: "Membantu Divisi Sekretariat Perusahaan dalam pengelolaan akun pengguna, dokumen resmi perusahaan, surat menyurat, serta pengelolaan dan pemeliharaan aplikasi internal perusahaan.",
+    },
+    {
+      year: "2022 — 2026",
+      role: "D4 Teknik Informatika (IPK 3,34)",
       place: "Politeknik Caltex Riau",
-      desc: "Mahasiswa aktif dengan fokus pada pengembangan aplikasi web dan teknologi informasi.",
-      icon: <GraduationCap size={22} />,
+      type: "Education",
+      desc: "Lulusan Sarjana Terapan (D4) Teknik Informatika dengan IPK 3,34, berfokus pada rekayasa perangkat lunak, pengembangan aplikasi web full stack, GIS, dan kecerdasan buatan.",
     },
   ];
 
   return (
-    <section id="experience" className="relative mx-auto max-w-7xl px-6 py-28">
-      <div className="mb-20 text-center">
-        <p className="mb-3 text-sm font-bold uppercase tracking-[0.35em] text-cyan-300">
-          Experience
-        </p>
+    <section
+      id="experience"
+      className="border-t border-[#E6E4DC] bg-[#F7F6F2] py-24 md:py-32"
+    >
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#78766E]">
+              03 / Experience &amp; Education
+            </p>
+            <h2 className="mt-4 font-serif text-4xl leading-[1.1] tracking-tight text-[#141413] md:text-5xl">
+              Perjalanan{" "}
+              <span className="italic text-[#575651]">Profesional</span>
+            </h2>
+          </div>
 
-        <h2 className="text-4xl font-black md:text-6xl">
-          Pengalaman & Pendidikan
-        </h2>
+          <p className="max-w-md text-sm leading-7 text-[#575651]">
+            Pengalaman kerja, magang di instansi pemerintahan dan perbankan,
+            serta pendidikan formal di bidang Teknik Informatika.
+          </p>
+        </div>
 
-        <p className="mx-auto mt-5 max-w-2xl leading-8 text-slate-400">
-          Perjalanan pengalaman profesional, magang, dan pendidikan yang
-          mendukung fokus saya sebagai Full Stack Developer.
-        </p>
-      </div>
-
-      <div className="relative mx-auto max-w-6xl">
-        <div className="absolute left-6 top-0 h-full w-[2px] bg-gradient-to-b from-cyan-400 via-blue-500 to-purple-500 md:left-1/2 md:-translate-x-1/2" />
-
-        {experiences.map((item, index) => {
-          const isLeft = index % 2 === 0;
-
-          return (
+        <div className="mt-14 divide-y divide-[#E6E4DC] border-y border-[#E6E4DC]">
+          {experiences.map((item, index) => (
             <motion.div
-              key={`${item.year}-${item.title}-${item.place}`}
-              initial={{ opacity: 0, x: isLeft ? -70 : 70 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.6, delay: index * 0.12 }}
-              className="relative mb-16 flex w-full md:mb-20"
+              key={`${item.year}-${item.role}`}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: index * 0.06 }}
+              className="grid gap-4 py-8 transition-colors hover:bg-[#F1EFE8]/60 md:grid-cols-[0.85fr_1.15fr_1.4fr] md:gap-8 md:px-4"
             >
-              <div
-                className={`ml-20 w-full md:ml-0 md:w-[44%] ${
-                  isLeft ? "md:mr-auto md:pr-14" : "md:ml-auto md:pl-14"
-                }`}
-              >
-                <motion.div
-                  whileHover={{ y: -8, scale: 1.02 }}
-                  transition={{ type: "spring", stiffness: 260, damping: 18 }}
-                  className="group relative overflow-hidden rounded-3xl border border-white/10 bg-slate-900/60 p-7 backdrop-blur-xl shadow-2xl shadow-cyan-500/5"
-                >
-                  <div className="absolute -right-16 -top-16 h-36 w-36 rounded-full bg-cyan-400/10 blur-3xl transition duration-500 group-hover:bg-cyan-400/25" />
-                  <div className="absolute -bottom-16 -left-16 h-36 w-36 rounded-full bg-purple-500/10 blur-3xl transition duration-500 group-hover:bg-purple-500/20" />
-
-                  <div className="relative z-10">
-                    <p className="mb-3 text-sm font-bold text-cyan-300">
-                      {item.year}
-                    </p>
-
-                    <h3 className="text-2xl font-black text-white md:text-3xl">
-                      {item.title}
-                    </h3>
-
-                    <p className="mt-2 font-medium text-slate-300">
-                      {item.place}
-                    </p>
-
-                    <p className="mt-5 leading-8 text-slate-400">
-                      {item.desc}
-                    </p>
-                  </div>
-                </motion.div>
+              <div>
+                <p className="font-mono text-xs text-[#6E6C65]">{item.year}</p>
+                <span className="mt-2 inline-block rounded-full border border-[#DDDAD0] bg-[#FFFFFF] px-3 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#575651]">
+                  {item.type}
+                </span>
               </div>
 
-              <motion.div
-                animate={{ scale: [1, 1.12, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
-                className="absolute left-0 top-8 z-20 flex h-12 w-12 items-center justify-center rounded-full border-4 border-slate-950 bg-cyan-400 text-slate-950 shadow-lg shadow-cyan-400/50 md:left-1/2 md:-translate-x-1/2"
-              >
-                {item.icon}
-              </motion.div>
+              <div>
+                <h3 className="text-lg font-semibold tracking-tight text-[#141413]">
+                  {item.role}
+                </h3>
+                <p className="mt-1 text-sm text-[#575651]">{item.place}</p>
+              </div>
+
+              <p className="text-sm leading-7 text-[#6E6C65]">{item.desc}</p>
             </motion.div>
-          );
-        })}
+          ))}
+        </div>
       </div>
     </section>
   );

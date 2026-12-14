@@ -2,26 +2,26 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Code2, Download, Sparkles } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
+
+const menus = [
+  { label: "About", href: "#about", id: "about" },
+  { label: "Skills", href: "#skills", id: "skills" },
+  { label: "Experience", href: "#experience", id: "experience" },
+  { label: "Projects", href: "#projects", id: "projects" },
+  { label: "Certification", href: "#certification", id: "certification" },
+  { label: "Gallery", href: "#gallery", id: "gallery" },
+  { label: "Contact", href: "#contact", id: "contact" },
+];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("about");
 
-  const menus = [
-    { label: "About", href: "#about", id: "about" },
-    { label: "Skills", href: "#skills", id: "skills" },
-    { label: "Experience", href: "#experience", id: "experience" },
-    { label: "Projects", href: "#projects", id: "projects" },
-    { label: "Certification", href: "#certification", id: "certification" },
-    { label: "Gallery", href: "#gallery", id: "gallery" },
-    { label: "Contact", href: "#contact", id: "contact" },
-  ];
-
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
+      setScrolled(window.scrollY > 24);
 
       const sections = menus
         .map((menu) => document.getElementById(menu.id))
@@ -41,145 +41,105 @@ export default function Navbar() {
   }, []);
 
   return (
-    <motion.nav
-      initial={{ y: -40, opacity: 0, scale: 0.92 }}
-      animate={{ y: 0, opacity: 1, scale: 1 }}
-      transition={{ duration: 0.55, ease: "easeOut" }}
-      className="fixed left-0 top-5 z-50 flex w-full justify-center px-4"
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "border-b border-[#E6E4DC] bg-[#F7F6F2]/90 backdrop-blur-md"
+          : "bg-[#F7F6F2]/60 backdrop-blur-sm"
+      }`}
     >
-      <motion.div
-        layout
-        transition={{ type: "spring", stiffness: 260, damping: 28 }}
-        className={`
-          relative overflow-hidden border border-white/10
-          bg-slate-950/75 backdrop-blur-2xl
-          shadow-2xl shadow-cyan-500/10
-          ${
-            open
-              ? "w-full max-w-xl rounded-[2rem]"
-              : scrolled
-              ? "w-auto rounded-full"
-              : "w-auto rounded-full"
-          }
-        `}
-      >
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-cyan-400/10 via-transparent to-purple-500/10" />
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+        <a href="#" className="group flex items-baseline gap-2">
+          <span className="font-serif text-2xl tracking-tight text-[#141413]">
+            Arif Ilham
+          </span>
+          <span className="hidden font-mono text-[11px] uppercase tracking-[0.18em] text-[#78766E] sm:inline">
+            / Dev
+          </span>
+        </a>
 
-        <div className="relative z-10 flex items-center gap-3 px-3 py-3">
-          <a href="#" className="flex items-center gap-3 pr-2">
-            <motion.div
-              whileHover={{ rotate: 8, scale: 1.08 }}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-cyan-400 text-slate-950 shadow-lg shadow-cyan-400/30"
-            >
-              <Code2 size={20} />
-            </motion.div>
+        <nav className="hidden items-center gap-7 lg:flex">
+          {menus.map((menu) => {
+            const isActive = active === menu.id;
+            return (
+              <a
+                key={menu.href}
+                href={menu.href}
+                className={`relative py-1 text-xs font-medium uppercase tracking-[0.16em] transition-colors ${
+                  isActive
+                    ? "text-[#141413]"
+                    : "text-[#6E6C65] hover:text-[#141413]"
+                }`}
+              >
+                {menu.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="editorialActiveNav"
+                    className="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-[#141413]"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  />
+                )}
+              </a>
+            );
+          })}
+        </nav>
 
-            <div className="hidden sm:block">
-              <span className="glow-text block text-sm font-black tracking-[0.25em] text-cyan-400">
-                ILHAM.DEV
-              </span>
-              <span className="block text-[9px] font-semibold uppercase tracking-[0.25em] text-slate-500">
-                Full Stack
-              </span>
-            </div>
+        <div className="hidden items-center gap-3 lg:flex">
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#141413] px-5 py-2.5 text-xs font-medium tracking-wide text-[#F7F6F2] transition hover:bg-[#2C2C2A]"
+          >
+            Let&apos;s Talk
+            <ArrowUpRight size={14} />
           </a>
+        </div>
 
-          <div className="hidden items-center gap-1 rounded-full bg-white/5 p-1 lg:flex">
-            {menus.map((menu) => {
-              const isActive = active === menu.id;
+        <button
+          onClick={() => setOpen(!open)}
+          className="inline-flex items-center justify-center rounded-full border border-[#D8D5CB] p-2.5 text-[#141413] transition hover:bg-[#ECEAE2] lg:hidden"
+          aria-label="Toggle navigation menu"
+        >
+          {open ? <X size={18} /> : <Menu size={18} />}
+        </button>
+      </div>
 
-              return (
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25 }}
+            className="overflow-hidden border-t border-[#E6E4DC] bg-[#F7F6F2] lg:hidden"
+          >
+            <div className="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-5">
+              {menus.map((menu) => (
                 <a
                   key={menu.href}
                   href={menu.href}
-                  className={`relative rounded-full px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] transition ${
-                    isActive
-                      ? "text-slate-950"
-                      : "text-slate-300 hover:text-cyan-300"
+                  onClick={() => setOpen(false)}
+                  className={`rounded-xl px-4 py-3 text-sm font-medium transition ${
+                    active === menu.id
+                      ? "bg-[#141413] text-[#F7F6F2]"
+                      : "text-[#575651] hover:bg-[#ECEAE2] hover:text-[#141413]"
                   }`}
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId="dynamicActiveMenu"
-                      className="absolute inset-0 rounded-full bg-cyan-400 shadow-lg shadow-cyan-400/25"
-                      transition={{
-                        type: "spring",
-                        stiffness: 420,
-                        damping: 32,
-                      }}
-                    />
-                  )}
-                  <span className="relative z-10">{menu.label}</span>
+                  {menu.label}
                 </a>
-              );
-            })}
-          </div>
+              ))}
 
-          {/* <a
-            href="/CV ATS MODE SERIUS.pdf"
-            className="group hidden items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-xs font-black text-cyan-300 transition hover:bg-cyan-400 hover:text-slate-950 lg:inline-flex"
-          >
-            <Download size={15} />
-            CV
-          </a> */}
-
-          <button
-            onClick={() => setOpen(!open)}
-            className="ml-auto rounded-full border border-white/10 bg-white/5 p-3 text-cyan-300 lg:hidden"
-            aria-label="Toggle navigation menu"
-          >
-            {open ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
-
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              initial={{ opacity: 0, height: 0, filter: "blur(8px)" }}
-              animate={{ opacity: 1, height: "auto", filter: "blur(0px)" }}
-              exit={{ opacity: 0, height: 0, filter: "blur(8px)" }}
-              transition={{ duration: 0.25 }}
-              className="lg:hidden"
-            >
-              <div className="relative z-10 px-4 pb-5">
-                <div className="mb-4 flex items-center gap-3 rounded-2xl border border-cyan-400/20 bg-cyan-400/10 p-4 text-cyan-300">
-                  <Sparkles size={18} />
-                  <span className="text-sm font-bold">Navigate Portfolio</span>
-                </div>
-
-                <div className="grid gap-2">
-                  {menus.map((menu, index) => (
-                    <motion.a
-                      key={menu.href}
-                      href={menu.href}
-                      onClick={() => setOpen(false)}
-                      initial={{ opacity: 0, x: -16 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.04 }}
-                      className={`rounded-2xl px-5 py-4 font-bold transition ${
-                        active === menu.id
-                          ? "bg-cyan-400 text-slate-950"
-                          : "text-slate-200 hover:bg-cyan-400/10 hover:text-cyan-300"
-                      }`}
-                    >
-                      {menu.label}
-                    </motion.a>
-                  ))}
-
-                  <a
-                    href="/CV Muhammad Arif Ilham.pdf"
-                    onClick={() => setOpen(false)}
-                    className="mt-3 inline-flex items-center justify-center gap-2 rounded-2xl bg-cyan-400 px-5 py-4 text-center font-black text-slate-950 shadow-lg shadow-cyan-400/30"
-                  >
-                    <Download size={18} />
-                    Download CV
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.div>
-    </motion.nav>
+              <a
+                href="/CV Muhammad Arif Ilham.pdf"
+                onClick={() => setOpen(false)}
+                className="mt-3 inline-flex items-center justify-center gap-2 rounded-full border border-[#141413] px-5 py-3 text-sm font-medium text-[#141413] transition hover:bg-[#141413] hover:text-[#F7F6F2]"
+              >
+                Download CV
+                <ArrowUpRight size={15} />
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 }

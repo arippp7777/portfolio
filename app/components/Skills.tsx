@@ -13,11 +13,12 @@ import {
   SiNextdotjs,
   SiTailwindcss,
   SiMysql,
+  SiPostgresql,
+  SiFlutter,
   SiTypescript,
   SiMongodb,
 } from "react-icons/si";
 import {
-  Cpu,
   Code2,
   Database,
   BrainCircuit,
@@ -31,16 +32,18 @@ export default function Skills() {
     { name: "React JS", icon: <FaReact />, type: "Frontend" },
     { name: "Next.js", icon: <SiNextdotjs />, type: "Frontend" },
     { name: "Inertia.js", icon: <FaReact />, type: "Frontend" },
+    { name: "Flutter", icon: <SiFlutter />, type: "Mobile" },
     { name: "Tailwind CSS", icon: <SiTailwindcss />, type: "Frontend" },
     { name: "MySQL", icon: <SiMysql />, type: "Database" },
+    { name: "PostgreSQL", icon: <SiPostgresql />, type: "Database" },
     { name: "MongoDB", icon: <SiMongodb />, type: "Database" },
     { name: "PHP", icon: <FaPhp />, type: "Backend" },
     { name: "JavaScript", icon: <FaJs />, type: "Language" },
     { name: "TypeScript", icon: <SiTypescript />, type: "Language" },
     { name: "Python", icon: <FaPython />, type: "AI & Data" },
-    { name: "Machine Learning", icon: <BrainCircuit />, type: "AI & Data" },
-    { name: "GIS OpenLayers", icon: <MapPinned />, type: "GIS" },
-    { name: "Tableau", icon: <Database />, type: "Data Viz" },
+    { name: "Machine Learning", icon: <BrainCircuit size={16} />, type: "AI & Data" },
+    { name: "GIS OpenLayers", icon: <MapPinned size={16} />, type: "GIS" },
+    { name: "Tableau", icon: <Database size={16} />, type: "Data Viz" },
     { name: "Git", icon: <FaGitAlt />, type: "Tools" },
   ];
 
@@ -48,160 +51,107 @@ export default function Skills() {
     {
       title: "Frontend",
       desc: "Membangun UI modern, responsif, dan interaktif.",
-      icon: <Code2 size={24} />,
-      items: ["React JS", "Next.js", "Inertia.js", "Tailwind CSS"],
+      icon: <Code2 size={18} />,
+      items: ["React JS", "Next.js", "Inertia.js", "Flutter", "Tailwind CSS", "TypeScript"],
     },
     {
       title: "Backend",
       desc: "Membangun sistem, API, autentikasi, dan logic aplikasi.",
-      icon: <Server size={24} />,
-      items: ["Laravel", "PHP", "REST API"],
+      icon: <Server size={18} />,
+      items: ["Laravel", "PHP", "REST API", "JavaScript"],
     },
     {
       title: "Database",
       desc: "Mengelola data aplikasi dan integrasi backend.",
-      icon: <Database size={24} />,
-      items: ["MySQL", "MongoDB"],
+      icon: <Database size={18} />,
+      items: ["MySQL", "PostgreSQL", "MongoDB", "Data Modeling"],
     },
     {
       title: "AI, Data & GIS",
       desc: "Project machine learning, data analysis, dan peta digital.",
-      icon: <BrainCircuit size={24} />,
-      items: ["Python", "Machine Learning", "GIS", "Tableau"],
+      icon: <BrainCircuit size={18} />,
+      items: ["Python", "Machine Learning", "GIS OpenLayers", "Tableau"],
     },
   ];
 
-  const loopSkills = [...skills, ...skills];
-
   return (
-    <section id="skills" className="relative overflow-hidden py-32">
-      <div className="absolute left-0 top-20 -z-10 h-72 w-72 rounded-full bg-cyan-400/10 blur-3xl" />
-      <div className="absolute bottom-20 right-0 -z-10 h-72 w-72 rounded-full bg-purple-500/10 blur-3xl" />
+    <section
+      id="skills"
+      className="border-t border-[#E6E4DC] bg-[#F1EFE8]/50 py-24 md:py-32"
+    >
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#78766E]">
+              02 / Tech Stack
+            </p>
+            <h2 className="mt-4 font-serif text-4xl leading-[1.1] tracking-tight text-[#141413] md:text-5xl">
+              Skill &amp;{" "}
+              <span className="italic text-[#575651]">Technologies</span>
+            </h2>
+          </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 35 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="mx-auto mb-20 max-w-7xl px-6 text-center"
-      >
-        <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-5 py-2 text-cyan-300">
-          <Cpu size={18} />
-          Tech Stack
+          <p className="max-w-md text-sm leading-7 text-[#575651]">
+            Teknologi yang saya gunakan untuk membangun aplikasi full stack,
+            sistem informasi, dashboard, GIS, dan machine learning.
+          </p>
         </div>
 
-        <h2 className="mt-6 text-4xl font-black md:text-6xl">
-          Skill &{" "}
-          <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
-            Technologies
-          </span>
-        </h2>
-
-        <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-slate-400">
-          Teknologi yang saya gunakan untuk membangun aplikasi full stack,
-          sistem informasi, dashboard, GIS, machine learning, dan aplikasi
-          modern berbasis web.
-        </p>
-      </motion.div>
-
-      <div className="mx-auto mb-16 grid max-w-6xl gap-5 px-6 md:grid-cols-4">
-        {[
-          { value: "15+", label: "Technologies" },
-          { value: "16+", label: "Projects" },
-          { value: "4+", label: "Core Areas" },
-          { value: "Full Stack", label: "Focus" },
-        ].map((item, index) => (
-          <motion.div
-            key={item.label}
-            initial={{ opacity: 0, y: 35 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.1 }}
-            whileHover={{ y: -6, scale: 1.03 }}
-            className="rounded-3xl border border-white/10 bg-white/5 p-6 text-center backdrop-blur-xl shadow-2xl shadow-cyan-500/5"
-          >
-            <h3 className="text-3xl font-black text-cyan-300">
-              {item.value}
-            </h3>
-            <p className="mt-2 text-sm text-slate-400">{item.label}</p>
-          </motion.div>
-        ))}
-      </div>
-
-      <div className="mx-auto mb-20 grid max-w-7xl gap-6 px-6 lg:grid-cols-4">
-        {categories.map((category, index) => (
-          <motion.div
-            key={category.title}
-            initial={{ opacity: 0, y: 45 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.12 }}
-            whileHover={{ y: -8, scale: 1.02 }}
-            className="group relative overflow-hidden rounded-3xl border border-white/10 bg-slate-900/60 p-6 backdrop-blur-xl"
-          >
-            <div className="absolute -right-14 -top-14 h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition group-hover:bg-cyan-400/25" />
-
-            <div className="relative z-10">
-              <div className="mb-5 inline-flex rounded-2xl bg-cyan-400/10 p-4 text-cyan-300 transition group-hover:rotate-6 group-hover:scale-110">
-                {category.icon}
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {categories.map((category, index) => (
+            <motion.div
+              key={category.title}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: index * 0.07 }}
+              className="flex flex-col justify-between rounded-2xl border border-[#E6E4DC] bg-[#FFFFFF] p-6"
+            >
+              <div>
+                <div className="mb-5 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#F7F6F2] text-[#141413]">
+                  {category.icon}
+                </div>
+                <h3 className="text-lg font-semibold text-[#141413]">
+                  {category.title}
+                </h3>
+                <p className="mt-2 text-sm leading-7 text-[#6E6C65]">
+                  {category.desc}
+                </p>
               </div>
 
-              <h3 className="text-2xl font-black text-white">
-                {category.title}
-              </h3>
-
-              <p className="mt-3 leading-7 text-slate-400">
-                {category.desc}
-              </p>
-
-              <div className="mt-5 flex flex-wrap gap-2">
+              <div className="mt-6 flex flex-wrap gap-1.5 border-t border-[#F1EFE8] pt-4">
                 {category.items.map((item) => (
                   <span
                     key={item}
-                    className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs font-semibold text-cyan-200"
+                    className="rounded-full border border-[#E6E4DC] bg-[#F7F6F2] px-3 py-1 text-xs font-medium text-[#45443F]"
                   >
                     {item}
                   </span>
                 ))}
               </div>
-            </div>
-          </motion.div>
-        ))}
-      </div>
-
-      <div className="relative mx-auto w-full overflow-hidden">
-        <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-32 bg-gradient-to-r from-slate-950 to-transparent" />
-        <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-32 bg-gradient-to-l from-slate-950 to-transparent" />
-
-        <motion.div
-          animate={{ x: ["0%", "-50%"] }}
-          transition={{
-            duration: 30,
-            repeat: Infinity,
-            ease: "linear",
-          }}
-          className="flex w-max gap-5"
-        >
-          {loopSkills.map((skill, index) => (
-            <div
-              key={`${skill.name}-${index}`}
-              className="group relative flex min-w-[250px] items-center gap-4 overflow-hidden rounded-3xl border border-white/10 bg-slate-900/70 px-6 py-5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:border-cyan-400 hover:shadow-[0_0_30px_rgba(34,211,238,0.25)]"
-            >
-              <div className="absolute -right-10 -top-10 h-24 w-24 rounded-full bg-cyan-400/10 opacity-0 blur-2xl transition group-hover:opacity-100" />
-
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-cyan-400/10 text-3xl text-cyan-300 transition group-hover:rotate-6 group-hover:scale-110">
-                {skill.icon}
-              </div>
-
-              <div className="relative z-10">
-                <h3 className="whitespace-nowrap font-bold text-white">
-                  {skill.name}
-                </h3>
-
-                <p className="mt-1 text-sm text-slate-400">{skill.type}</p>
-              </div>
-            </div>
+            </motion.div>
           ))}
-        </motion.div>
+        </div>
+
+        <div className="mt-12 border-t border-[#E6E4DC] pt-10">
+          <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.2em] text-[#78766E]">
+            Tools &amp; Ecosystem
+          </p>
+          <div className="flex flex-wrap gap-2.5">
+            {skills.map((skill) => (
+              <div
+                key={skill.name}
+                className="inline-flex items-center gap-2.5 rounded-full border border-[#E6E4DC] bg-[#FFFFFF] px-4 py-2 text-sm text-[#141413] transition hover:border-[#141413]"
+              >
+                <span className="text-base text-[#575651]">{skill.icon}</span>
+                <span className="font-medium">{skill.name}</span>
+                <span className="font-mono text-[10px] uppercase text-[#8A8880]">
+                  {skill.type}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
