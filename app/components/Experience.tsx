@@ -8,7 +8,7 @@ export default function Experience() {
     {
       year: "November 2026 — Sekarang",
       role: "Maganghub Kemnaker — Bidang Pengadaan dan Teknologi Informasi",
-      place: "PTPN IV Regional III",
+      place: "PT Perkebunan Nusantara IV Regional III",
       type: "Internship",
       logo: "/logo/logo ptpn (1).png",
       desc: "Menjalankan program Maganghub Kemnaker pada Bidang Pengadaan dan Teknologi Informasi di PTPN IV Regional III, mendukung proses digitalisasi, pengembangan sistem aplikasi operasional, dan kebutuhan teknologi informasi perusahaan.",

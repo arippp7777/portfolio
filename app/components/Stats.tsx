@@ -12,10 +12,10 @@ export default function Stats() {
       sub: "Web, GIS, AI & Mobile",
     },
     {
-      value: 3,
+      value: 4,
       suffix: "+",
       label: "Professional Experience",
-      sub: "Government & Banking",
+      sub: "BUMN, Government & Banking",
     },
     {
       value: 1,

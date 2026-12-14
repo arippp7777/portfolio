@@ -7,10 +7,22 @@ import { FaGithub, FaLinkedin, FaInstagram, FaWhatsapp } from "react-icons/fa";
 
 export default function Hero() {
   const socials = [
-    { icon: FaGithub, label: "GitHub", href: "https://github.com" },
-    { icon: FaLinkedin, label: "LinkedIn", href: "https://linkedin.com" },
-    { icon: FaInstagram, label: "Instagram", href: "https://instagram.com" },
-    { icon: FaWhatsapp, label: "WhatsApp", href: "#contact" },
+    { icon: FaGithub, label: "GitHub", href: "https://github.com/aripp666" },
+    {
+      icon: FaLinkedin,
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/muhammad-arif-ilham-73ba1a3b3/",
+    },
+    {
+      icon: FaInstagram,
+      label: "Instagram",
+      href: "https://www.instagram.com/ariifilhamm",
+    },
+    {
+      icon: FaWhatsapp,
+      label: "WhatsApp",
+      href: "https://wa.me/6282282025656",
+    },
   ];
 
   return (
@@ -36,9 +48,10 @@ export default function Hero() {
           </p>
 
           <p className="mt-7 max-w-xl text-base leading-8 text-[#575651] sm:text-lg">
-            Saya merancang dan membangun aplikasi web modern menggunakan
-            Laravel, React JS, Inertia, Next.js, Tailwind CSS, MySQL, REST API,
-            GIS, serta sistem berbasis data untuk kebutuhan instansi dan bisnis.
+            Saya merancang dan membangun aplikasi web dan mobile modern
+            menggunakan Laravel, React JS, Inertia, Next.js, Flutter, Tailwind
+            CSS, MySQL, PostgreSQL, REST API, GIS, serta sistem berbasis data
+            untuk kebutuhan instansi, BUMN, dan bisnis.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -67,6 +80,8 @@ export default function Hero() {
                 <a
                   key={label}
                   href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={label}
                   className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DDDAD0] bg-[#FFFFFF] text-base text-[#575651] transition hover:border-[#141413] hover:text-[#141413]"
                 >

@@ -14,9 +14,9 @@ export default function About() {
   const capabilities = [
     {
       icon: <Code2 size={18} />,
-      title: "Frontend Development",
-      text: "Membangun tampilan web modern, responsif, dan interaktif menggunakan React JS, Next.js, Tailwind CSS, dan Inertia.",
-      tags: ["React", "Next.js", "Tailwind"],
+      title: "Frontend & Mobile",
+      text: "Membangun tampilan web dan mobile modern, responsif, dan interaktif menggunakan React JS, Next.js, Flutter, Tailwind CSS, dan Inertia.",
+      tags: ["React", "Next.js", "Flutter", "Tailwind"],
     },
     {
       icon: <Server size={18} />,
@@ -45,17 +45,17 @@ export default function About() {
     {
       icon: <Database size={18} />,
       title: "Database & API",
-      text: "Mengelola database MySQL dan MongoDB, membuat REST API, serta membangun integrasi data antara frontend dan backend.",
-      tags: ["MySQL", "MongoDB", "API"],
+      text: "Mengelola database MySQL, PostgreSQL, dan MongoDB, membuat REST API, serta membangun integrasi data antara frontend dan backend.",
+      tags: ["MySQL", "PostgreSQL", "MongoDB", "API"],
     },
   ];
 
   const highlights = [
-    "Full Stack Developer dengan fokus Laravel, React JS, dan Inertia",
+    "Lulusan D4 Teknik Informatika Politeknik Caltex Riau (IPK 3,34)",
+    "Maganghub Kemnaker di PTPN IV Regional III — Bidang Pengadaan & Teknologi Informasi",
     "Berpengalaman mengembangkan website resmi Masjid Raya An-Nur & Diskominfotik Provinsi Riau",
     "Mengerjakan sistem internal PT Bank Riau Kepri Syariah",
-    "Membangun sistem POS dan manajemen Bintang Raga Gym",
-    "Memiliki project GIS, AI, mobile app, dan enterprise web system",
+    "Membangun aplikasi enterprise GIS, POS, AI, dan mobile app (Flutter & Android)",
   ];
 
   return (
@@ -78,11 +78,11 @@ export default function About() {
           </h2>
 
           <p className="mt-6 text-base leading-8 text-[#575651]">
-            Saya Muhammad Arif Ilham, Full Stack Developer yang terbiasa
-            membangun aplikasi dari sisi frontend hingga backend. Saya
-            menggunakan Laravel, React JS, Inertia, Next.js, Tailwind CSS,
-            MySQL, MongoDB, REST API, dan Python untuk menghasilkan sistem yang
-            stabil, terstruktur, dan siap dipakai di dunia nyata.
+            Saya Muhammad Arif Ilham, lulusan D4 Teknik Informatika Politeknik
+            Caltex Riau (IPK 3,34) dan Full Stack Developer yang terbiasa
+            membangun aplikasi dari sisi frontend, mobile, hingga backend
+            menggunakan Laravel, React JS, Inertia, Next.js, Flutter, Tailwind
+            CSS, MySQL, PostgreSQL, MongoDB, REST API, dan Python.
           </p>
 
           <ul className="mt-8 space-y-3 border-t border-[#E6E4DC] pt-7">
