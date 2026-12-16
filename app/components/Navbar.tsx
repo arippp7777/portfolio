@@ -86,7 +86,7 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-3 lg:flex">
           <a
-            href="/CV ARIF ILHAM NEW.pdf"
+            href="/CV ARIF ILHAM NEW (1).pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-full border border-[#D4D1C7] px-4 py-2.5 text-xs font-medium tracking-wide text-[#141413] transition hover:border-[#141413] hover:bg-[#ECEAE2]"
@@ -137,7 +137,7 @@ export default function Navbar() {
               ))}
 
               <a
-                href="/CV ARIF ILHAM NEW.pdf"
+                href="/CV ARIF ILHAM NEW (1).pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
