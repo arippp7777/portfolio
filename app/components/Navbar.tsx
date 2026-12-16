@@ -86,6 +86,14 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-3 lg:flex">
           <a
+            href="/CV ARIF ILHAM NEW.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#D4D1C7] px-4 py-2.5 text-xs font-medium tracking-wide text-[#141413] transition hover:border-[#141413] hover:bg-[#ECEAE2]"
+          >
+            Download CV
+          </a>
+          <a
             href="#contact"
             className="inline-flex items-center gap-1.5 rounded-full bg-[#141413] px-5 py-2.5 text-xs font-medium tracking-wide text-[#F7F6F2] transition hover:bg-[#2C2C2A]"
           >
@@ -129,7 +137,9 @@ export default function Navbar() {
               ))}
 
               <a
-                href="/CV Muhammad Arif Ilham.pdf"
+                href="/CV ARIF ILHAM NEW.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
                 className="mt-3 inline-flex items-center justify-center gap-2 rounded-full border border-[#141413] px-5 py-3 text-sm font-medium text-[#141413] transition hover:bg-[#141413] hover:text-[#F7F6F2]"
               >

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUpRight, Download, MapPin } from "lucide-react";
 import { FaGithub, FaLinkedin, FaInstagram, FaWhatsapp } from "react-icons/fa";
 
 export default function Hero() {
@@ -61,6 +61,16 @@ export default function Hero() {
             >
               Lihat Selected Projects
               <ArrowUpRight size={16} />
+            </a>
+
+            <a
+              href="/CV ARIF ILHAM NEW.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-[#D4D1C7] bg-[#FFFFFF] px-7 py-3.5 text-sm font-medium text-[#141413] transition hover:border-[#141413] hover:bg-[#ECEAE2]"
+            >
+              <Download size={16} />
+              Download CV
             </a>
 
             <a
