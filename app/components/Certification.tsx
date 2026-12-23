@@ -26,6 +26,19 @@ interface Certificate {
 
 const certificates: Certificate[] = [
   {
+    id: 8,
+    title: "Sertifikat Kompetensi BNSP — Programmer",
+    issuer: "BNSP — LSP P-1 Politeknik Caltex Riau",
+    year: "2026",
+    category: "Certification",
+    image: "/certificates/BNSP.jpg",
+    verified: true,
+    featured: true,
+    credential: "No. Reg. APK 564 00051 2026",
+    description:
+      "National Certificate of Competence in Software Development (Qualification: Programmer), issued by Badan Nasional Sertifikasi Profesi (BNSP) via LSP P-1 Politeknik Caltex Riau (valid for 3 years).",
+  },
+  {
     id: 1,
     title: "Best Project Mobile",
     issuer: "JTI Expo 2025",
